@@ -1,13 +1,7 @@
-import os
-import numpy as np
-from aocd.models import Puzzle
+import get_data
 from aocd import submit
 
-token = open("/Users/jackmackle/py_work/advent-of-code/token", "r")
-os.environ["AOC_SESSION"] = token.read()
-
-puzzle = Puzzle(year=2021, day=1)
-data = puzzle.input_data
+data = get_data.pull_data(1)
 data = [int(i) for i in data.splitlines()]
 
 def depth_tracker(data):
