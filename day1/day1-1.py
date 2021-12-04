@@ -1,4 +1,3 @@
-
 import os
 import numpy as np
 from aocd.models import Puzzle
@@ -31,5 +30,3 @@ submit(depth_track_2(data),
     part="b",
     day=1,
     year=2021)
-
-    
