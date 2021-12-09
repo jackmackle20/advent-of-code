@@ -9,4 +9,12 @@ draw = list(map(int, data[0].split(',')))
 boards = [i.split(" ") for i in data[1:]]
 board_idxs = [idx for idx, i  in enumerate(boards) if len(i) == 1]
 
-print(board_idxs)
+board_split = []
+
+for idx, i in enumerate(board_idxs[1:]):
+    e = i
+    s = board_idxs[idx]
+    board_split.append(boards[s + 1 :e])
+
+
+print(board_split)
