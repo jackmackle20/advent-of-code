@@ -10,13 +10,50 @@ ncols = 5
 nrows = int(len(boards)/5)
 boards = np.reshape(boards, (nrows, ncols))
 
-rows = []
-cols = []
+def check_bingo(boards, draw):
+    row_win_idx = None
+    col_win_idx = None
+    row_win = None
+    col_win = None 
+    
+    for idx, row in enumerate(boards):
+        if all(i in draw for i in row):
+            row_win_idx = idx
+            row_win = True
 
-for i in draw:
-    rows.append(list(np.where(boards == i)[0]))
-    cols.append(list(np.where(boards == i)[1]))
+    _boards = np.reshape(boards.transpose(), (nrows, ncols))
+
+    for idx, row in enumerate(_boards):
+        if all(i in draw for i in row):
+            col_win_idx = idx
+            col_win = True
+
+    return row_win, col_win, row_win_idx, col_win_idx
+        
+
+drawn = []
+win = None
+win_type = None
+win_idx = None
+
+for idx, i in enumerate(draw):
+    drawn.append(i)
+    row_win, col_win, row_win_idx, col_win_idx = check_bingo(boards, drawn)
+
+    if row_win == True:
+        win = True 
+        win_type = "row"
+        win_idx = row_win_idx
+    
+    if col_win == True:
+        win = True 
+        win_type = "col"
+        win_idx = col_win_idx
+
+    if win == True:
+        break
 
 
 
-
+    
+    
