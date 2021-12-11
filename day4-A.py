@@ -53,7 +53,28 @@ for idx, i in enumerate(draw):
     if win == True:
         break
 
+def winning_board(win_type, win_idx):
+    if win_type == "col":
+        board_num = win_idx % 100
+        starting_row = board_num * 5
+        board = boards[starting_row: starting_row + 5, :]
+    
+    if win_type == "row":
+        board_num = int(win_idx / 5)
+        starting_row = board_num * 5
+        board = boards[starting_row: starting_row + 5, :]
+    
+    return board
+
+board = winning_board(win_type, win_idx).flatten()
+unmarked = list(set(board) - set(drawn))
+sum_unmarked = sum(unmarked)
+
+final_score = sum_unmarked * drawn[-1]
+
+submit(final_score,
+    part="a",
+    day=4,
+    year=2021)
 
 
-    
-    
