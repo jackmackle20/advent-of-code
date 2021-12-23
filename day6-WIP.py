@@ -1,44 +1,42 @@
 import get_data
 from aocd import submit
-import numpy as np
-from datetime import datetime
+from collections import defaultdict
 
 data = get_data.pull_data(6)
 initial = list(map(int, data.split(",")))
 
-def count_fish(initial):
-    s = datetime.now() 
+def solution(initial, days):
+    initial_list = initial
+    current_state = defaultdict(int)
 
-    current_state = initial
+    for i in initial_list:
+        current_state[i] += 1
 
-    for i in range(100):
-        next_day = [i - 1 for i in current_state]
-        reproduction_count = next_day.count(-1)
-        next_day = [6 if i == -1 else i for i in next_day]
-        new_fish = [8] * reproduction_count
-        current_state = next_day + new_fish
+    for i in range(days):
+        next_day = defaultdict(int)
 
-    e = datetime.now()
+        for timer, count in current_state.items():
+            next_timer = timer - 1
 
-    return len(current_state), e-s
+            if next_timer < 0:
+                next_timer = 6
+                next_day[8] += count
 
-def count_fish_b(initial):
-    s = datetime.now()
-
-    current_state = [3, 4, 3, 1, 2]
-    unique_timers = list(set(current_state))
-    counts = [current_state.count(i) for i in unique_timers]
-    fish_dict = dict(zip(unique_timers, counts))
-
-    for i in range(2):
+            next_day[next_timer] += count
         
+        current_state = next_day
 
-    
+    return sum(current_state.values())
 
-    
-    e = datetime.now()
+submit(solution(initial, 80),
+    part="a",
+    day=6,
+    year=2021)
 
-    return fish_dict, e-s
+submit(solution(initial, 256),
+    part="b",
+    day=6,
+    year=2021)
 
-#print(count_fish(initial))
-print(count_fish_b(initial))
+
+
