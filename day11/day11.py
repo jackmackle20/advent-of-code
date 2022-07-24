@@ -1,7 +1,7 @@
 import numpy as np
 
 def clean_input():
-    with open("day11/day11_input.txt") as day10_input:
+    with open("day11/day11_input_test.txt") as day10_input:
         data = day10_input.read().splitlines()
 
     data = [list(i) for i in data]
@@ -22,9 +22,7 @@ def clean_input():
 
 data = clean_input()
 
-flashes = 0
-for i in range(3):
-    data = data + 1
+def flash_adjacent(data):
     indices = zip(*np.where(data > 9))
     
     for y, x in indices:
@@ -68,11 +66,17 @@ for i in range(3):
         except:
             pass
     
-    flashes += np.count_nonzero(data > 9)
-    data = np.where(data > 9, 0, data)
+    #data = np.where(data > 9, 0, data)
     
-    print(flashes)
+    return data
+
+for i in range(2):
+    data = data + 1
+    data = flash_adjacent(data)
     print(data)
+    
+    
+    
 
   
 
