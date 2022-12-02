@@ -33,7 +33,6 @@ def solve_b():
                "C Z": 7}
     
     score = 0
-    score = 0
     for i in input:
         score += results[i]
 
