@@ -6,7 +6,7 @@ import re
 with open(os.path.join(os.path.dirname(sys.argv[0]), "day5_input.txt")) as day5_input:
     input = day5_input.read().split("\n")
 
-def solve_a():
+def solve():
     init_dict = {1:[], 2:[], 3:[], 4:[], 5:[], 6:[], 7:[], 8:[], 9:[]}
     
     for i in input[0:8]:
@@ -16,9 +16,7 @@ def solve_a():
                 init_dict[j].append(i[slice])
             slice += 4
     
-    moves = [i.split(" ") for i in input[10:]]
-    
-    #init_dict[1] = init_dict[1][3:]
+    moves = [i.split(" ") for i in input[10:]] 
     
     for move in moves:
         crates = init_dict[int(move[3])][0:int(move[1])]
@@ -32,4 +30,4 @@ def solve_a():
         ans += init_dict[i][0]
     print(ans)
         
-solve_a()
+solve()
