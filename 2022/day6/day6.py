@@ -4,22 +4,13 @@ import sys
 with open(os.path.join(os.path.dirname(sys.argv[0]), "day6_input.txt")) as day6_input:
     input = day6_input.read().split("\n")[0]
 
-def solve_a():
+def solve(n):
     for i in range(0, len(input) + 1):
-        packet = input[i:i+4]
+        packet = input[i:i+n]
         
-        if len(list(set(list(packet)))) == 4:
-            print(i + 4)
+        if len(set(list(packet))) == n:
+            print(i + n)
             break
 
-#solve_a()
-
-def solve_b():
-    for i in range(0, len(input) + 1):
-        packet = input[i:i+14]
-        
-        if len(list(set(list(packet)))) == 14:
-            print(i + 14)
-            break
-
-solve_b()
+solve(4)
+solve(14)
