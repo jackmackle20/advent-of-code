@@ -161,3 +161,6 @@ cython_debug/
 
 #AOC input ignore
 *input.txt
+# OS / editor
+.DS_Store
+.vscode/
